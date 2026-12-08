@@ -121,7 +121,18 @@ service cloud.firestore {
             && request.resource.data.status == 'ASSIGNED'
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
               'status','plannedDate','plannedTime','analyst','company','branch',
-              'description','assignedBy','updatedAt','history']))
+              'description','assignedBy','parameters','updatedAt','history'])
+            && request.resource.data.parameters is list
+            && request.resource.data.parameters.size() > 0
+            && request.resource.data.parameters.size() <= 3
+            && request.resource.data.parameters.hasOnly(['Coliformes fecales','Coliformes totales','E. coli'])
+            && (request.resource.data.parameters == resource.data.parameters || (
+              request.resource.data.history[request.resource.data.history.size()-1].parametersBefore == resource.data.parameters
+              && request.resource.data.history[request.resource.data.history.size()-1].parametersAfter == request.resource.data.parameters
+              && request.resource.data.history[request.resource.data.history.size()-1].uid == request.auth.uid
+              && request.resource.data.history[request.resource.data.history.size()-1].parameterReason is string
+              && request.resource.data.history[request.resource.data.history.size()-1].parameterReason.size() > 0
+              && request.resource.data.history[request.resource.data.history.size()-1].parameterReason.size() <= 400)))
           || (resource.data.status == 'ASSIGNED'
             && request.resource.data.status == 'ASSIGNED'
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plannedDate','plannedTime','analyst','company','branch','description','updatedAt','history']))

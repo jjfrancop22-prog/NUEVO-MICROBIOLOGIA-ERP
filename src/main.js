@@ -1,3 +1,4 @@
+import {q2Calendar} from './q2-calendar.js';
 import {watchAlertQuery} from './shared-alert-listeners.js';
 import {qcResources,qcPhase} from './qc-intelligence';
 import {watchCleaningAlerts} from './cleaning-alerts.js';
@@ -99,7 +100,7 @@ function navigateFromQc(detail={}){
  if(!detail.page)return;
  if(detail.page==='strains'){
   const atcc=String(detail.atcc||'').trim();
-  if(atcc){sessionStorage.setItem('micro_reactivation_context',JSON.stringify({atcc,medium:'Control de calidad',test:'Q1',origin:'qc-planner'}));}
+  if(atcc){sessionStorage.setItem('micro_reactivation_context',JSON.stringify({atcc,medium:detail.medium||'Control de calidad',test:detail.test||'QC',origin:'qc-planner'}));}
   showPage('strains');
   if(atcc)openQcStrainReactivation(atcc);
   return;
@@ -118,7 +119,7 @@ document.addEventListener('click',e=>{
  // Cerrar primero el expediente informativo Q1; de lo contrario queda superpuesto al formulario.
  const qcOverlay=button.closest('.qc233-overlay');
  if(qcOverlay)qcOverlay.querySelector('.qc233-close')?.click();
- navigateFromQc({page:'strains',atcc});
+ navigateFromQc({page:'strains',atcc,medium:button.dataset.qcMedium,test:button.dataset.qcKind});
 },true);
 let notificationFilter='unread',notificationPriority='ALL',notificationPerson='ALL',notificationSearch='',notificationFocus=null;
 let commRecipients=[];let selectedPage=new URLSearchParams(location.search).has('psi-cleaning')?'cleaning':'dashboard',stopStatus=null,stopInboxWatch=null,commSnapshot={messages:[],unread:0,status:'connecting'};
@@ -175,10 +176,8 @@ function psiRefreshQcReactivations(){
  const last=q=>psiQcDaily.flatMap(x=>{const c=x.controls?.[q];return c&&['CONFORME','NO_CONFORME'].includes(c.status)&&/^\d{4}-\d{2}-\d{2}$/.test(c.date||'')?[c]:[];}).sort((a,b)=>b.date.localeCompare(a.date))[0];
  const q1last=last('Q1');let q1=q1last?psiAddDays(q1last.date,2):today;
  while(![2,3,4].includes(new Date(q1+'T12:00:00Z').getUTCDay()))q1=psiAddDays(q1,1);
- const q2dates=psiQcDaily.flatMap(x=>{const c=x.controls?.Q2;return c&&['CONFORME','NO_CONFORME'].includes(c.status)&&/^\d{4}-\d{2}-\d{2}$/.test(c.date||'')?[c.date]:[];}).sort();
- let q2=q2dates.length?psiAddDays(q2dates[0],15):today;
- if(q2dates.length){let guard=0;while(q2<=q2dates.at(-1)&&guard++<20000)q2=psiAddDays(q2,15);}
- const targets=[{q:'Q1',date:q1,phase:qcPhase(psiQcDaily,q1,'')},{q:'Q2',date:q2,phase:'POSITIVO'}];
+ const q2plan=q2Calendar(psiQcDaily,today);
+ const targets=[{q:'Q1',date:q1,phase:qcPhase(psiQcDaily,q1,'')},{q:'Q2',date:q2plan.target,phase:q2plan.phase}];
  const alerts=[];
  for(const target of targets){
   // Los controles sin fecha próxima no generan avisos anticipados.
@@ -421,3 +420,13 @@ onAuthStateChanged(auth,async user=>{
   }catch(err){if(token!==sessionToken)return;await signOut(auth);login(`No se pudo verificar el perfil (${err.code||'error'}). Revise reglas y conexión.`);}
 });
 login();
+
+import "./elisa-design-392.css";
+
+import "./elisa-records-397.css";
+
+import "./elisa-results-398.css";
+
+import "./elisa-duplicates-399.css";
+
+import "./elisa-qc-401.css";

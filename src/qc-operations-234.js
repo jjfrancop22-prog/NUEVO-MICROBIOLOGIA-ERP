@@ -28,9 +28,10 @@ export function showQcLoadedIndicators(root, dailyControls){
  const existing=planner.querySelector('.qc234-kpis');if(existing)existing.remove();
  const controls=dailyControls.flatMap(d=>Object.entries(d.controls||{}).map(([q,v])=>({q,status:v?.status})));
  const count=(status)=>controls.filter(c=>c.status===status).length;
- const items=[['Jornadas QC cargadas',dailyControls.length],['Evaluaciones conformes',count('CONFORME')],['No conformes',count('NO_CONFORME')],['Pendientes',count('PENDIENTE')]];
+ const evaluated=count('CONFORME')+count('NO_CONFORME');
+ const items=[['Jornadas documentadas',dailyControls.length],['Evaluaciones conformes',count('CONFORME')],['No conformes',count('NO_CONFORME')],['Pendientes documentados',count('PENDIENTE')+count('PENDIENTE_EVALUACION')],['Conformidad evaluada',evaluated?(100*count('CONFORME')/evaluated).toFixed(1)+' %':'—']];
  const section=document.createElement('div');section.className='qc234-kpis';section.setAttribute('aria-label','Resumen de controles cargados');
  items.forEach(([label,value])=>{const card=document.createElement('div');card.className='qc234-kpi';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=String(value);card.append(small,strong);section.append(card);});
- const note=document.createElement('p');note.className='qc234-kpi-note';note.textContent='Resumen de jornadas actualmente consultadas; no representa el histórico completo.';
+ const note=document.createElement('p');note.className='qc234-kpi-note';note.textContent='01 · Resumen de expedientes cargados. Pendientes documentados no equivalen a obligaciones vencidas. Conformidad calculada solo sobre evaluaciones concluidas.';
  section.append(note);planner.querySelector('.qc-planner-head')?.after(section);
 }

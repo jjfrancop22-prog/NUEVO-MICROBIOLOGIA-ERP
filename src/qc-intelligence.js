@@ -15,7 +15,8 @@ export const qcPhaseFor=(history,date,id,kind='Q1')=>{
  const periods=Math.floor(days/15);
  return ((periods%2)+2)%2===0?anchor.phase:(anchor.phase==='POSITIVO'?'NEGATIVO':'POSITIVO');
 };
-export const qcPhase=(history,date,id)=>qcPhaseFor(history,date,id,'Q1');
+// Calendario compartido aprobado en la planificación de diciembre 2026.
+export const qcPhase=(history,date,id)=>{const n=Math.floor((Date.parse(date)-Date.parse('2026-12-05'))/1296000000);return ((n%2)+2)%2===0?'POSITIVO':'NEGATIVO';};
 export const qcAtcc=(medium,phase)=>medium==='A-1 Medium'?(phase==='POSITIVO'?'11775':'29212'):(phase==='POSITIVO'?'11775':'14028');
 export const qcResources=(media,reactions,day,medium,phase)=>{
  const names=medium==='Ambos medios'?['A-1 Medium','Fluorocult LMX']:medium?[medium]:[];

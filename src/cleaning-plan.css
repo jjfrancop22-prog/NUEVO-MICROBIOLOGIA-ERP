@@ -21,3 +21,5 @@
 .cl-dialog .cl-page label,.cl-dialog label{font-size:12px}.cl-dialog input,.cl-dialog textarea{padding:8px 10px;font-size:13px}
 .cl-dialog textarea{min-height:52px}.cl-dialog .cl-actions{margin-top:2px}
 @media(max-width:650px){.cl-dialog{width:100%;padding:15px;max-height:94dvh}}
+/* ELISA 405 */
+.cl-page{gap:12px}.cl-header{padding:18px 20px;background:linear-gradient(110deg,#edf7fc,#fff);border:1px solid #d1e4f2;border-radius:14px}.cl-kpis>div,.cl-panel{border-top:3px solid #2997c5}.cl-panel h3{color:#153e60;margin:0 0 8px}.cl-page th{background:#e3eff8;color:#245675;white-space:nowrap}.cl-page td{vertical-align:middle}.cl-page tbody tr:nth-child(even){background:#f6f9fc}.cl-person{display:block;color:#58748a;margin-top:4px}.cl-page button[data-open]:not(:disabled){background:#167ca8;color:white;border-color:#167ca8;font-weight:700}.cl-page button:disabled{background:#edf2f6;color:#657b8c}.cl-state{display:inline-block;white-space:nowrap}.cl-page .cl-dialog{max-height:90vh;overflow:auto}
